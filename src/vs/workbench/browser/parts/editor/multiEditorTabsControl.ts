@@ -643,7 +643,7 @@ export class MultiEditorTabsControl extends EditorTabsControl {
 	moveEditor(editor: EditorInput, fromTabIndex: number, targetTabIndex: number): void {
 
 		// Move the editor label
-		const editorLabel = this.tabLabels[fromTabIndex];
+		const editorLabel = this.tabLabels[targetTabIndex];
 		this.tabLabels.splice(fromTabIndex, 1);
 		this.tabLabels.splice(targetTabIndex, 0, editorLabel);
 

@@ -1296,7 +1296,7 @@ registerThemingParticipant((theme, collector) => {
 			}
 			62% {
 				outline-width: 5px;
-				outline-color: ${activeRecordingDimmedColor};
+				outline-color: ${activeRecordingColor};
 			}
 			100% {
 				outline-width: 2px;
