@@ -660,7 +660,7 @@ export class CreateRemoteAgentJobAction extends Action2 {
 		const contributions = chatSessionsService.getAllChatSessionContributions();
 		const agent = await this.pickCodingAgent(quickPickService, contributions);
 		if (!agent) {
-			throw new Error('No coding agent selected');
+			return;
 		}
 		// TODO(jospicer): The previous chat history doesn't get sent to chat participants!
 		const { type } = agent;
@@ -668,7 +668,7 @@ export class CreateRemoteAgentJobAction extends Action2 {
 		await chatService.sendRequest(sessionId, userPrompt, {
 			agentIdSilent: type,
 			attachedContext: attachedContext.asArray(),
-			chatSummary,
+			chatSummary: chatSummary?.prompt,
 		});
 	}
 
@@ -814,6 +814,8 @@ export class CreateRemoteAgentJobAction extends Action2 {
 			// -- summarize userPrompt if necessary
 			let summarizedUserPrompt: string | undefined = undefined;
 			if (defaultAgent && userPrompt.length > 10_000) {
+				({ title, summarizedUserPrompt } = await this.generateSummarizedUserPrompt(sessionId, userPrompt, attachedContext, title, chatAgentService, defaultAgent, summarizedUserPrompt));
+
 				chatModel.acceptResponseProgress(addedRequest, {
 					kind: 'progressMessage',
 					content: new MarkdownString(
@@ -821,8 +823,6 @@ export class CreateRemoteAgentJobAction extends Action2 {
 						CreateRemoteAgentJobAction.markdownStringTrustedOptions,
 					)
 				});
-
-				({ title, summarizedUserPrompt } = await this.generateSummarizedUserPrompt(sessionId, userPrompt, attachedContext, title, chatAgentService, defaultAgent, summarizedUserPrompt));
 			}
 
 			let summary: string = '';
@@ -832,7 +832,7 @@ export class CreateRemoteAgentJobAction extends Action2 {
 			}
 
 			// -- summarize context if necessary
-			if (defaultAgent && chatRequests.length > 1) {
+			if (defaultAgent && chatRequests.length > 0) {
 				chatModel.acceptResponseProgress(addedRequest, {
 					kind: 'progressMessage',
 					content: new MarkdownString(
@@ -850,7 +850,6 @@ export class CreateRemoteAgentJobAction extends Action2 {
 
 			const isChatSessionsExperimentEnabled = configurationService.getValue<boolean>(ChatConfiguration.UseCloudButtonV2);
 			if (isChatSessionsExperimentEnabled) {
-				await chatService.removeRequest(sessionId, addedRequest.id);
 				return await this.createWithChatSessions(
 					chatSessionsService,
 					chatService,
@@ -886,6 +885,7 @@ export class CreateRemoteAgentJobAction extends Action2 {
 
 	private async generateSummarizedChatHistory(chatRequests: IChatRequestModel[], sessionId: string, title: string | undefined, chatAgentService: IChatAgentService, defaultAgent: IChatAgent, summary: string) {
 		const historyEntries: IChatAgentHistoryEntry[] = chatRequests
+			.filter(req => req.response)
 			.map(req => ({
 				request: {
 					sessionId: sessionId,
@@ -914,7 +914,7 @@ export class CreateRemoteAgentJobAction extends Action2 {
 			request: {
 				sessionId: sessionId,
 				requestId: generateUuid(),
-				agentId: '',
+				agentId: defaultAgent.id,
 				message: userPrompt,
 				command: undefined,
 				variables: { variables: attachedContext.asArray() },

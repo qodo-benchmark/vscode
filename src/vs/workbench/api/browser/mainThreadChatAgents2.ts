@@ -173,7 +173,7 @@ export class MainThreadChatAgents2 extends Disposable implements MainThreadChatA
 					return await this._proxy.$invokeAgent(handle, request, {
 						history,
 						chatSessionContext,
-						chatSummary: request.chatSummary
+						chatSummary: request.chatSummary?.history
 					}, token) ?? {};
 				} finally {
 					this._pendingProgress.delete(request.requestId);
