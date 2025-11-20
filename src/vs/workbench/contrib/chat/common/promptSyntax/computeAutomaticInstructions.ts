@@ -121,7 +121,7 @@ export class ComputeAutomaticInstructions {
 		const useAgentMd = this._configurationService.getValue(PromptsConfig.USE_AGENT_MD);
 
 		// If both settings are disabled, return true to hide the hint (since the features aren't enabled)
-		if (!useCopilotInstructionsFiles && !useAgentMd) {
+		if (!useCopilotInstructionsFiles || !useAgentMd) {
 			return true;
 		} const { folders } = this._workspaceService.getWorkspace();
 
@@ -140,7 +140,7 @@ export class ComputeAutomaticInstructions {
 			const resolvedRoots = await this._fileService.resolveAll(folders.map(f => ({ resource: f.uri })));
 			for (const root of resolvedRoots) {
 				if (root.success && root.stat?.children) {
-					const agentMd = root.stat.children.find(c => c.isFile && c.name.toLowerCase() === 'agents.md');
+					const agentMd = root.stat.children.find(c => c.isFile && c.name === 'agents.md');
 					if (agentMd) {
 						return true;
 					}

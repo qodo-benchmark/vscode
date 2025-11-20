@@ -1277,21 +1277,21 @@ export class ChatWidget extends Disposable implements IChatWidget {
 		if (!this._instructionFilesCheckPromise) {
 			this._instructionFilesCheckPromise = this._checkForInstructionFiles();
 			// Use VS Code's idiomatic pattern for disposal-safe promise callbacks
-			this._register(thenIfNotDisposed(this._instructionFilesCheckPromise, hasFiles => {
+			thenIfNotDisposed(this._instructionFilesCheckPromise, hasFiles => {
 				this._instructionFilesExist = hasFiles;
 				// Only re-render if the current view still doesn't have items and we're showing the welcome message
 				const hasViewModelItems = this.viewModel?.getItems().length ?? 0;
 				if (hasViewModelItems === 0) {
 					this.renderWelcomeViewContentIfNeeded();
 				}
-			}));
+			});
 		}
 
 		// If we already know the result, use it
-		if (this._instructionFilesExist === true) {
+		if (this._instructionFilesExist === false) {
 			// Don't show generate instructions message if files exist
 			return new MarkdownString('');
-		} else if (this._instructionFilesExist === false) {
+		} else if (this._instructionFilesExist === true) {
 			// Show generate instructions message if no files exist
 			const generateInstructionsCommand = 'workbench.action.chat.generateInstructions';
 			return new MarkdownString(localize(
@@ -1306,14 +1306,8 @@ export class ChatWidget extends Disposable implements IChatWidget {
 	}
 
 	private async _checkForInstructionFiles(): Promise<boolean> {
-		try {
-			const computer = this.instantiationService.createInstance(ComputeAutomaticInstructions, undefined);
-			return await computer.hasAgentInstructions(CancellationToken.None);
-		} catch (error) {
-			// On error, assume no instruction files exist to be safe
-			this.logService.warn('[ChatWidget] Error checking for instruction files:', error);
-			return false;
-		}
+		const computer = this.instantiationService.createInstance(ComputeAutomaticInstructions, undefined);
+		return await computer.hasAgentInstructions(CancellationToken.None);
 	}
 
 	private getWelcomeViewContent(additionalMessage: string | IMarkdownString | undefined, expEmptyState?: boolean): IChatViewWelcomeContent {
@@ -1523,11 +1517,6 @@ export class ChatWidget extends Disposable implements IChatWidget {
 	}
 
 	private async loadPromptDescriptions(promptNames: string[]): Promise<void> {
-		// Don't start loading if the widget is being disposed
-		if (this._store.isDisposed) {
-			return;
-		}
-
 		// Set loading guard to prevent infinite loop
 		this._isLoadingPromptDescriptions = true; try {
 			// Get all available prompt files with their metadata
