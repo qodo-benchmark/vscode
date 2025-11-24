@@ -74,7 +74,7 @@ export class MarkdownRendererService implements IMarkdownRendererService {
 		const rendered = renderMarkdown(markdown, {
 			codeBlockRenderer: (alias, value) => this.renderCodeBlock(alias, value, options ?? {}),
 			actionHandler: (link, mdStr) => {
-				return openLinkFromMarkdown(this._openerService, link, mdStr.isTrusted);
+				return openLinkFromMarkdown(this._openerService, link, markdown.isTrusted);
 			},
 			...options,
 		}, outElement);
@@ -92,10 +92,7 @@ export class MarkdownRendererService implements IMarkdownRendererService {
 		} else if (options.editor) {
 			languageId = options.editor.getModel()?.getLanguageId();
 		}
-		if (!languageId) {
-			languageId = PLAINTEXT_LANGUAGE_ID;
-		}
-		const html = await tokenizeToString(this._languageService, value, languageId);
+		const html = await tokenizeToString(this._languageService, value, languageId || PLAINTEXT_LANGUAGE_ID);
 
 		const element = document.createElement('span');
 

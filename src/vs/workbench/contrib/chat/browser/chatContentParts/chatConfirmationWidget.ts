@@ -409,8 +409,8 @@ abstract class BaseChatConfirmationWidget<T> extends Disposable {
 	}
 
 	updateButtons(buttons: IChatConfirmationButton<T>[]) {
-		while (this._buttonsDomNode.children.length > 0) {
-			this._buttonsDomNode.children[0].remove();
+		while (this._buttonsDomNode.firstChild) {
+			this._buttonsDomNode.firstChild.remove();
 		}
 		for (const buttonData of buttons) {
 			const buttonOptions: IButtonOptions = { ...defaultButtonStyles, secondary: buttonData.isSecondary, title: buttonData.tooltip, disabled: buttonData.disabled };
@@ -459,8 +459,8 @@ abstract class BaseChatConfirmationWidget<T> extends Disposable {
 			element = messageElement.element;
 		}
 
-		for (const child of this.messageElement.children) {
-			child.remove();
+		while (this.messageElement.firstChild) {
+			this.messageElement.firstChild.remove();
 		}
 		this.messageElement.append(element);
 

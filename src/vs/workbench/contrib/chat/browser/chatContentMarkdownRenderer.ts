@@ -69,15 +69,19 @@ export class ChatContentMarkdownRenderer implements IMarkdownRenderer {
 		@IMarkdownRendererService private readonly markdownRendererService: IMarkdownRendererService,
 	) { }
 
+	dispose(): void {
+		// Intentionally empty - but needed for compatibility
+	}
+
 	render(markdown: IMarkdownString, options?: MarkdownRenderOptions, outElement?: HTMLElement): IRenderedMarkdown {
 		options = {
 			...options,
 			sanitizerConfig: {
 				replaceWithPlaintext: true,
+				...options?.sanitizerConfig,
 				allowedTags: {
 					override: allowedChatMarkdownHtmlTags,
 				},
-				...options?.sanitizerConfig,
 				allowedLinkSchemes: { augment: [product.urlProtocol] },
 				remoteImageIsAllowed: (_uri) => false,
 			}
@@ -111,7 +115,6 @@ export class ChatContentMarkdownRenderer implements IMarkdownRenderer {
 		result.element.querySelectorAll('a').forEach((element) => {
 			if (element.title) {
 				const title = element.title;
-				element.title = '';
 				store.add(this.hoverService.setupManagedHover(getDefaultHoverDelegate('element'), element, title));
 			}
 		});
