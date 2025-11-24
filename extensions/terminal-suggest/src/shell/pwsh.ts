@@ -59,7 +59,7 @@ async function getAliases(options: ExecOptionsWithStringEncoding, existingComman
 		...options,
 		maxBuffer: 1024 * 1024 * 100 // This is a lot of content, increase buffer size
 	});
-	let json: any;
+	let json: unknown;
 	try {
 		json = JSON.parse(output);
 	} catch (e) {
@@ -83,9 +83,10 @@ async function getAliases(options: ExecOptionsWithStringEncoding, existingComman
 			}
 			let definitionCommand = undefined;
 			if (e.Definition) {
-				let definitionIndex = e.Definition.indexOf(' ');
+				const definitionIndex = e.Definition.indexOf(' ');
 				if (definitionIndex === -1) {
-					definitionIndex = e.Definition.length;
+					definitionCommand = e.Definition;
+				} else {
 					definitionCommand = e.Definition.substring(0, definitionIndex);
 				}
 			}
@@ -149,7 +150,7 @@ function isPwshGetCommandEntry(entry: unknown): entry is IPwshGetCommandEntry {
 	return (
 		isObject(entry) &&
 		'Name' in entry && typeof entry.Name === 'string' &&
-		'CommandType' in entry && typeof entry.CommandType === 'number' &&
+		'CommandType' in entry &&
 		(!('DisplayName' in entry) || typeof entry.DisplayName === 'string' || entry.DisplayName === null) &&
 		(!('Definition' in entry) || typeof entry.Definition === 'string' || entry.Definition === null) &&
 		(!('ModuleName' in entry) || typeof entry.ModuleName === 'string' || entry.ModuleName === null) &&

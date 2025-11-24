@@ -685,10 +685,10 @@ export class SuggestAddon extends Disposable implements ITerminalAddon, ISuggest
 		interface XtermWithCore extends Terminal {
 			_core: IXtermCore;
 		}
-		const cssCellDims = (this._terminal as XtermWithCore)._core._renderService.dimensions.css.cell;
+		const core = (this._terminal as XtermWithCore)._core;
 		return {
-			width: cssCellDims.width,
-			height: cssCellDims.height,
+			width: core._renderService.dimensions.css.cell.width,
+			height: core._renderService.dimensions.css.cell.height,
 		};
 	}
 
@@ -721,7 +721,7 @@ export class SuggestAddon extends Disposable implements ITerminalAddon, ISuggest
 		const letterSpacing: number = font.letterSpacing;
 		const fontWeight: string = this._configurationService.getValue('editor.fontWeight');
 
-		if (lineHeight <= 1) {
+		if (lineHeight <= MINIMUM_LINE_HEIGHT) {
 			lineHeight = GOLDEN_LINE_HEIGHT_RATIO * fontSize;
 		} else if (lineHeight < MINIMUM_LINE_HEIGHT) {
 			// Values too small to be line heights in pixels are in ems.

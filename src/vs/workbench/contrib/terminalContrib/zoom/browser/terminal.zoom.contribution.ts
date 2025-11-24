@@ -98,15 +98,14 @@ class TerminalMouseWheelZoomContribution extends Disposable implements ITerminal
 					}
 
 					prevMouseWheelTime = Date.now();
-					gestureAccumulatedDelta += browserEvent.deltaY;
 
 					if (gestureHasZoomModifiers) {
+						gestureAccumulatedDelta += browserEvent.deltaY;
 						const deltaAbs = Math.ceil(Math.abs(gestureAccumulatedDelta / 5));
 						const deltaDirection = gestureAccumulatedDelta > 0 ? -1 : 1;
 						const delta = deltaAbs * deltaDirection;
 						const newFontSize = this._clampFontSize(gestureStartFontSize + delta);
 						this._configurationService.updateValue(TerminalSettingId.FontSize, newFontSize);
-						gestureAccumulatedDelta += browserEvent.deltaY;
 						browserEvent.preventDefault();
 						browserEvent.stopPropagation();
 						return false;

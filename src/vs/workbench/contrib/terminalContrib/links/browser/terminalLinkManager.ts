@@ -146,7 +146,6 @@ export class TerminalLinkManager extends DisposableStore {
 			},
 			hover: (e, text, range) => {
 				activeHoverDisposable?.dispose();
-				activeHoverDisposable = undefined;
 				activeTooltipScheduler?.dispose();
 				activeTooltipScheduler = new RunOnceScheduler(() => {
 					interface XtermWithCore extends Terminal {
