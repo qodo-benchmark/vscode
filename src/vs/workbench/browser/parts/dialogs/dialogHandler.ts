@@ -94,11 +94,11 @@ export class BrowserDialogHandler extends AbstractDialogHandler {
 		const renderBody = customOptions ? (parent: HTMLElement) => {
 			parent.classList.add(...(customOptions.classes || []));
 			customOptions.markdownDetails?.forEach(markdownDetail => {
-				const result = dialogDisposables.add(this.markdownRendererService.render(markdownDetail.markdown, {
+				const result = this.markdownRendererService.render(markdownDetail.markdown, {
 					actionHandler: markdownDetail.actionHandler || ((link, mdStr) => {
 						return openLinkFromMarkdown(this.openerService, link, mdStr.isTrusted, true /* skip URL validation to prevent another dialog from showing which is unsupported */);
 					}),
-				}));
+				});
 				parent.appendChild(result.element);
 				result.element.classList.add(...(markdownDetail.classes || []));
 			});

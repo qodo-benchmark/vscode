@@ -116,8 +116,8 @@ class MarkdownRendererService implements IMarkdownRendererService {
 	render(markdown: IMarkdownString, options?: MarkdownRenderOptions & IMarkdownRendererExtraOptions, outElement?: HTMLElement): IRenderedMarkdown {
 		const renderer = new MarkdownRenderer(
 			this._configurationService,
-			this._languageService,
-			this._openerService
+			this._openerService,
+			this._languageService
 		);
 		return renderer.render(markdown, options, outElement);
 	}

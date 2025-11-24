@@ -2061,7 +2061,6 @@ class SCMInputWidget {
 							this.contextViewService.hideContextView();
 						},
 					});
-					disposables.add(renderedMarkdown);
 					element.appendChild(renderedMarkdown.element);
 				}
 				const actionsContainer = append(validationContainer, $('.scm-editor-validation-actions'));

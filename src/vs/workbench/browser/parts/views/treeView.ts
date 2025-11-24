@@ -928,7 +928,6 @@ abstract class AbstractTreeView extends Disposable implements ITreeView {
 				hasFoundButton = false;
 				const rendered = this.markdownRendererService.render(new MarkdownString(line, { isTrusted: message.isTrusted, supportThemeIcons: message.supportThemeIcons, supportHtml: message.supportHtml }));
 				result.push(rendered.element);
-				disposables.add(rendered);
 			}
 		}
 

@@ -507,13 +507,13 @@ function renderMarkdown(
 		const markdownHoverElement = $('div.markdown-hover');
 		const hoverContentsElement = dom.append(markdownHoverElement, $('div.hover-contents'));
 
-		const renderedContents = disposables.add(markdownRendererService.render(markdownString, {
+		const renderedContents = markdownRendererService.render(markdownString, {
 			editor,
 			asyncRenderCallback: () => {
 				hoverContentsElement.className = 'hover-contents code-hover-contents';
 				onFinishedRendering();
 			}
-		}));
+		});
 		hoverContentsElement.appendChild(renderedContents.element);
 		renderedMarkdownContents.appendChild(markdownHoverElement);
 	}

@@ -100,24 +100,23 @@ export class CommentNode<T extends IRange | ICellRange> extends Disposable {
 	public isEditing: boolean = false;
 
 	constructor(
-		private readonly parentEditor: LayoutableEditor,
-		private commentThread: languages.CommentThread<T>,
+		private readonly _parentEditor: LayoutableEditor,
+		private readonly _commentThread: languages.CommentThread<T>,
 		public comment: languages.Comment,
-		private pendingEdit: languages.PendingComment | undefined,
+		public pendingEdit: languages.PendingComment | undefined,
 		private owner: string,
 		private resource: URI,
 		private parentThread: ICommentThreadWidget,
 		private readonly markdownRendererOptions: IMarkdownRendererExtraOptions,
 		@IInstantiationService private instantiationService: IInstantiationService,
 		@ICommentService private commentService: ICommentService,
-		@INotificationService private notificationService: INotificationService,
+		@IMarkdownRendererService private readonly markdownRendererService: IMarkdownRendererService,
+		@IQuickInputService private quickInputService: IQuickInputService,
+		@IModelService private modelService: IModelService,
 		@IContextMenuService private contextMenuService: IContextMenuService,
-		@IContextKeyService contextKeyService: IContextKeyService,
-		@IConfigurationService private configurationService: IConfigurationService,
 		@IHoverService private hoverService: IHoverService,
 		@IKeybindingService private keybindingService: IKeybindingService,
 		@ITextModelService private readonly textModelService: ITextModelService,
-		@IMarkdownRendererService private readonly markdownRendererService: IMarkdownRendererService,
 	) {
 		super();
 
