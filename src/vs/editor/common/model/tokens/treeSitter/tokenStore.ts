@@ -6,9 +6,10 @@
 import { IDisposable } from '../../../../../base/common/lifecycle.js';
 import { ITextModel } from '../../../model.js';
 
-class ListNode implements IDisposable {
+// Exported for tests
+export class ListNode implements IDisposable {
 	parent?: ListNode;
-	private readonly _children: Node[] = [];
+	public readonly _children: Node[] = [];
 	get children(): ReadonlyArray<Node> { return this._children; }
 
 	private _length: number = 0;
@@ -50,8 +51,8 @@ class ListNode implements IDisposable {
 
 	unappendChild(): Node {
 		const child = this._children.pop()!;
-		this._length -= child.length;
 		this._updateParentLength(-child.length);
+		this._length -= child.length;
 		return child;
 	}
 
@@ -93,7 +94,8 @@ export enum TokenQuality {
 
 type Node = ListNode | LeafNode;
 
-interface LeafNode {
+// Exported for tests
+export interface LeafNode {
 	readonly length: number;
 	token: number;
 	tokenQuality: TokenQuality;
