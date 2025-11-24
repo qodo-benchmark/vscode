@@ -37,7 +37,7 @@ export class ChatToolProgressSubPart extends BaseChatToolInvocationSubPart {
 
 	private createProgressPart(): HTMLElement {
 		if (this.toolInvocation.isComplete && this.toolIsConfirmed && this.toolInvocation.pastTenseMessage) {
-			const key = this.getAnnouncementKey('complete');
+			const key = this.getAnnouncementKey('completed');
 			const completionContent = this.toolInvocation.pastTenseMessage ?? this.toolInvocation.invocationMessage;
 			const shouldAnnounce = this.toolInvocation.kind === 'toolInvocation' && this.hasMeaningfulContent(this.toolInvocation.pastTenseMessage) ? this.computeShouldAnnounce(key) : false;
 			const part = this.renderProgressContent(completionContent, shouldAnnounce);
@@ -73,14 +73,14 @@ export class ChatToolProgressSubPart extends BaseChatToolInvocationSubPart {
 			content = new MarkdownString().appendText(content);
 		}
 
+		if (shouldAnnounce) {
+			this.provideScreenReaderStatus(content);
+		}
+
 		const progressMessage: IChatProgressMessage = {
 			kind: 'progressMessage',
 			content
 		};
-
-		if (shouldAnnounce) {
-			this.provideScreenReaderStatus(content);
-		}
 
 		return this.instantiationService.createInstance(ChatProgressContentPart, progressMessage, this.renderer, this.context, undefined, true, this.getIcon());
 	}
@@ -93,10 +93,10 @@ export class ChatToolProgressSubPart extends BaseChatToolInvocationSubPart {
 		if (!this.announcedToolProgressKeys) {
 			return false;
 		}
-		if (!this.configurationService.getValue(AccessibilityWorkbenchSettingId.VerboseChatProgressUpdates)) {
+		if (this.announcedToolProgressKeys.has(key)) {
 			return false;
 		}
-		if (this.announcedToolProgressKeys.has(key)) {
+		if (!this.configurationService.getValue(AccessibilityWorkbenchSettingId.VerboseChatProgressUpdates)) {
 			return false;
 		}
 		this.announcedToolProgressKeys.add(key);

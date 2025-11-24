@@ -564,7 +564,7 @@ const configuration: IConfigurationNode = {
 			...signalFeatureBase,
 			'description': localize('accessibility.signals.progress', "Plays a signal - sound (audio cue) and/or announcement (alert) - on loop while progress is occurring."),
 			'default': {
-				'sound': 'auto',
+				'sound': 'off',
 				'announcement': 'off'
 			},
 			'properties': {

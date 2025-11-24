@@ -288,7 +288,6 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
 
 	updateViewModel(viewModel: IChatViewModel | undefined): void {
 		this.viewModel = viewModel;
-		this._announcedToolProgressKeys.clear();
 	}
 
 	getCodeBlockInfoForEditor(uri: URI): IChatCodeBlockInfo | undefined {
@@ -1280,8 +1279,8 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
 	}
 
 	override dispose(): void {
-		this._announcedToolProgressKeys.clear();
 		super.dispose();
+		this._announcedToolProgressKeys.clear();
 	}
 
 
