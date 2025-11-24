@@ -114,13 +114,13 @@ function createTypeScriptLanguageService(ts: typeof import('typescript'), option
 
 	// Add fake usage files
 	options.inlineEntryPoints.forEach((inlineEntryPoint, index) => {
-		FILES.set(`inlineEntryPoint.${index}.ts`, inlineEntryPoint);
+		FILES[`inlineEntryPoint.${index}.ts`] = inlineEntryPoint;
 	});
 
 	// Add additional typings
 	options.typings.forEach((typing) => {
 		const filePath = path.join(options.sourcesRoot, typing);
-		FILES.set(typing, fs.readFileSync(filePath).toString());
+		FILES[typing] = fs.readFileSync(filePath).toString();
 	});
 
 	// Resolve libs
@@ -136,7 +136,7 @@ function createTypeScriptLanguageService(ts: typeof import('typescript'), option
  * Read imports and follow them until all files have been handled
  */
 function discoverAndReadFiles(ts: typeof import('typescript'), options: ITreeShakingOptions): IFileMap {
-	const FILES: IFileMap = new Map();
+	const FILES: IFileMap = {};
 
 	const in_queue: { [module: string]: boolean } = Object.create(null);
 	const queue: string[] = [];
@@ -163,7 +163,7 @@ function discoverAndReadFiles(ts: typeof import('typescript'), options: ITreeSha
 		const dts_filename = path.join(options.sourcesRoot, redirectedModuleId + '.d.ts');
 		if (fs.existsSync(dts_filename)) {
 			const dts_filecontents = fs.readFileSync(dts_filename).toString();
-			FILES.set(`${moduleId}.d.ts`, dts_filecontents);
+			FILES[`${moduleId}.d.ts`] = dts_filecontents;
 			continue;
 		}
 
@@ -196,7 +196,7 @@ function discoverAndReadFiles(ts: typeof import('typescript'), options: ITreeSha
 			enqueue(importedModuleId);
 		}
 
-		FILES.set(`${moduleId}.ts`, ts_filecontents);
+		FILES[`${moduleId}.ts`] = ts_filecontents;
 	}
 
 	return FILES;
@@ -213,7 +213,7 @@ function processLibFiles(ts: typeof import('typescript'), options: ITreeShakingO
 	while (stack.length > 0) {
 		const filename = `lib.${stack.shift()!.toLowerCase()}.d.ts`;
 		const key = `defaultLib:${filename}`;
-		if (!result.has(key)) {
+		if (result.has(key)) {
 			// add this file
 			const filepath = path.join(TYPESCRIPT_LIB_FOLDER, filename);
 			const sourceText = fs.readFileSync(filepath).toString();
@@ -269,9 +269,9 @@ class TypeScriptLanguageServiceHost implements ts.LanguageServiceHost {
 	}
 	getScriptSnapshot(fileName: string): ts.IScriptSnapshot {
 		if (this._files.has(fileName)) {
-			return this._ts.ScriptSnapshot.fromString(this._files.get(fileName)!);
+			return this._ts.ScriptSnapshot.fromString(this._files.get(fileName));
 		} else if (this._libs.has(fileName)) {
-			return this._ts.ScriptSnapshot.fromString(this._libs.get(fileName)!);
+			return this._ts.ScriptSnapshot.fromString(this._libs.get(fileName));
 		} else {
 			return this._ts.ScriptSnapshot.fromString('');
 		}
@@ -289,7 +289,7 @@ class TypeScriptLanguageServiceHost implements ts.LanguageServiceHost {
 		return fileName === this.getDefaultLibFileName(this._compilerOptions);
 	}
 	readFile(path: string, _encoding?: string): string | undefined {
-		return this._files.get(path) || this._libs.get(path);
+		return this._files.get(path) ?? this._libs.get(path);
 	}
 	fileExists(path: string): boolean {
 		return this._files.has(path) || this._libs.has(path);

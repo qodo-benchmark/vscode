@@ -556,7 +556,7 @@ class DeclarationResolver {
         const fileMap = new Map([
             ['file.ts', fileContents]
         ]);
-        const service = this.ts.createLanguageService(new TypeScriptLanguageServiceHost(this.ts, new Map(), fileMap, {}));
+        const service = this.ts.createLanguageService(new TypeScriptLanguageServiceHost(this.ts, fileMap, new Map(), {}));
         const text = service.getEmitOutput('file.ts', true, true).outputFiles[0].text;
         return new CacheEntry(this.ts.createSourceFile(fileName, text, this.ts.ScriptTarget.ES5), mtime);
     }

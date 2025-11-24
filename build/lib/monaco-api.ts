@@ -655,7 +655,7 @@ export class DeclarationResolver {
 		const fileMap: IFileMap = new Map([
 			['file.ts', fileContents]
 		]);
-		const service = this.ts.createLanguageService(new TypeScriptLanguageServiceHost(this.ts, new Map(), fileMap, {}));
+		const service = this.ts.createLanguageService(new TypeScriptLanguageServiceHost(this.ts, fileMap, new Map(), {}));
 		const text = service.getEmitOutput('file.ts', true, true).outputFiles[0].text;
 		return new CacheEntry(
 			this.ts.createSourceFile(fileName, text, this.ts.ScriptTarget.ES5),
@@ -706,9 +706,9 @@ class TypeScriptLanguageServiceHost implements ts.LanguageServiceHost {
 	}
 	getScriptSnapshot(fileName: string): ts.IScriptSnapshot {
 		if (this._files.has(fileName)) {
-			return this._ts.ScriptSnapshot.fromString(this._files.get(fileName)!);
+			return this._ts.ScriptSnapshot.fromString(this._files.get(fileName));
 		} else if (this._libs.has(fileName)) {
-			return this._ts.ScriptSnapshot.fromString(this._libs.get(fileName)!);
+			return this._ts.ScriptSnapshot.fromString(this._libs.get(fileName));
 		} else {
 			return this._ts.ScriptSnapshot.fromString('');
 		}

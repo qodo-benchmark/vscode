@@ -70,12 +70,12 @@ function createTypeScriptLanguageService(ts, options) {
     const FILES = discoverAndReadFiles(ts, options);
     // Add fake usage files
     options.inlineEntryPoints.forEach((inlineEntryPoint, index) => {
-        FILES.set(`inlineEntryPoint.${index}.ts`, inlineEntryPoint);
+        FILES[`inlineEntryPoint.${index}.ts`] = inlineEntryPoint;
     });
     // Add additional typings
     options.typings.forEach((typing) => {
         const filePath = path_1.default.join(options.sourcesRoot, typing);
-        FILES.set(typing, fs_1.default.readFileSync(filePath).toString());
+        FILES[typing] = fs_1.default.readFileSync(filePath).toString();
     });
     // Resolve libs
     const RESOLVED_LIBS = processLibFiles(ts, options);
@@ -87,7 +87,7 @@ function createTypeScriptLanguageService(ts, options) {
  * Read imports and follow them until all files have been handled
  */
 function discoverAndReadFiles(ts, options) {
-    const FILES = new Map();
+    const FILES = {};
     const in_queue = Object.create(null);
     const queue = [];
     const enqueue = (moduleId) => {
@@ -109,7 +109,7 @@ function discoverAndReadFiles(ts, options) {
         const dts_filename = path_1.default.join(options.sourcesRoot, redirectedModuleId + '.d.ts');
         if (fs_1.default.existsSync(dts_filename)) {
             const dts_filecontents = fs_1.default.readFileSync(dts_filename).toString();
-            FILES.set(`${moduleId}.d.ts`, dts_filecontents);
+            FILES[`${moduleId}.d.ts`] = dts_filecontents;
             continue;
         }
         const js_filename = path_1.default.join(options.sourcesRoot, redirectedModuleId + '.js');
@@ -135,7 +135,7 @@ function discoverAndReadFiles(ts, options) {
             }
             enqueue(importedModuleId);
         }
-        FILES.set(`${moduleId}.ts`, ts_filecontents);
+        FILES[`${moduleId}.ts`] = ts_filecontents;
     }
     return FILES;
 }
@@ -148,7 +148,7 @@ function processLibFiles(ts, options) {
     while (stack.length > 0) {
         const filename = `lib.${stack.shift().toLowerCase()}.d.ts`;
         const key = `defaultLib:${filename}`;
-        if (!result.has(key)) {
+        if (result.has(key)) {
             // add this file
             const filepath = path_1.default.join(TYPESCRIPT_LIB_FOLDER, filename);
             const sourceText = fs_1.default.readFileSync(filepath).toString();
@@ -216,7 +216,7 @@ class TypeScriptLanguageServiceHost {
         return fileName === this.getDefaultLibFileName(this._compilerOptions);
     }
     readFile(path, _encoding) {
-        return this._files.get(path) || this._libs.get(path);
+        return this._files.get(path) ?? this._libs.get(path);
     }
     fileExists(path) {
         return this._files.has(path) || this._libs.has(path);
