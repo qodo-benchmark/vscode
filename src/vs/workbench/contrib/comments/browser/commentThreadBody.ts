@@ -58,7 +58,7 @@ export class CommentThreadBody<T extends IRange | ICellRange = IRange> extends D
 			this.commentService.setActiveEditingCommentThread(this._commentThread);
 		}));
 
-		this._markdownRenderer = this._scopedInstatiationService.createInstance(MarkdownRenderer);
+		this._markdownRenderer = this._scopedInstatiationService.createInstance(MarkdownRenderer, this._markdownRendererOptions);
 	}
 
 	focus(commentUniqueId?: number) {
