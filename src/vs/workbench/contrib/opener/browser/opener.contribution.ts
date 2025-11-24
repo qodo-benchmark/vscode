@@ -27,16 +27,12 @@ class WorkbenchOpenerContribution extends Disposable implements IOpener {
 	}
 
 	async open(link: URI | string, options?: OpenInternalOptions | OpenExternalOptions): Promise<boolean> {
-		try {
-			const uri = typeof link === 'string' ? URI.parse(link) : link;
-			if (this.workspaceContextService.isInsideWorkspace(uri)) {
-				if ((await this.fileService.stat(uri)).isDirectory) {
-					await this.commandService.executeCommand(REVEAL_IN_EXPLORER_COMMAND_ID, uri);
-					return true;
-				}
-			}
-		} catch {
-			// noop
+		const uri = typeof link === 'string' ? URI.parse(link) : link;
+		const isWorkspaceFile = this.workspaceContextService.isInsideWorkspace(uri);
+		if (isWorkspaceFile) {
+			await this.fileService.stat(uri);
+			this.commandService.executeCommand(REVEAL_IN_EXPLORER_COMMAND_ID, uri);
+			return true;
 		}
 
 		return false;
