@@ -442,13 +442,12 @@ export abstract class AbstractTaskService extends Disposable implements ITaskSer
 		});
 
 		this._terminalService.whenConnected.then(() => {
-			const reconnectedInstances = this._terminalService.instances.filter(e => e.reconnectionProperties?.ownerId === TaskTerminalType);
-			if (reconnectedInstances.length) {
+			const reconnectedInstances = this._terminalService.instances.filter(e => e.reconnectionProperties?.ownerId === TaskTerminalType && !e.isDisposed);
+			if (reconnectedInstances.length > 0) {
 				this._attemptTaskReconnection();
-			} else {
-				this._tasksReconnected = true;
-				this._onDidReconnectToTasks.fire();
 			}
+			this._tasksReconnected = true;
+			this._onDidReconnectToTasks.fire();
 		});
 
 		this._upgrade();

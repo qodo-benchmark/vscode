@@ -1387,7 +1387,11 @@ export class TerminalTaskSystem extends Disposable implements ITaskSystem {
 
 	private async _reconnectToTerminal(task: Task): Promise<ITerminalInstance | undefined> {
 		const reconnectedInstances = this._terminalService.instances.filter(e => e.reconnectionProperties?.ownerId === TaskTerminalType);
-		return reconnectedInstances.find(e => getReconnectionData(e)?.lastTask === task.getCommonTaskId());
+		const terminal = reconnectedInstances.find(e => getReconnectionData(e)?.lastTask === task.getCommonTaskId());
+		if (terminal) {
+			reconnectedInstances.splice(reconnectedInstances.indexOf(terminal), 1);
+		}
+		return terminal;
 	}
 
 	private async _doCreateTerminal(task: Task, group: string | undefined, launchConfigs: IShellLaunchConfig): Promise<ITerminalInstance> {
@@ -1428,6 +1432,7 @@ export class TerminalTaskSystem extends Disposable implements ITaskSystem {
 			this._logService.trace(`Already reconnected to terminals, so returning`);
 			return;
 		}
+		this._hasReconnected = true;
 		const reconnectedInstances = this._terminalService.instances.filter(e => e.reconnectionProperties?.ownerId === TaskTerminalType);
 		this._logService.trace(`Attempting reconnection of ${reconnectedInstances.length} terminals`);
 		if (!reconnectedInstances.length) {
@@ -1435,14 +1440,11 @@ export class TerminalTaskSystem extends Disposable implements ITaskSystem {
 		} else {
 			for (const terminal of reconnectedInstances) {
 				const data = getReconnectionData(terminal) as IReconnectionTaskData | undefined;
-				if (data) {
-					const terminalData = { lastTask: data.lastTask, group: data.group, terminal };
-					this._terminals[terminal.instanceId] = terminalData;
-					this._logService.trace('Reconnecting to task terminal', terminalData.lastTask, terminal.instanceId);
-				}
+				const terminalData = { lastTask: data.lastTask, group: data.group, terminal };
+				this._terminals[terminal.instanceId] = terminalData;
+				this._logService.trace('Reconnecting to task terminal', terminalData.lastTask, terminal.instanceId);
 			}
 		}
-		this._hasReconnected = true;
 	}
 
 	private _deleteTaskAndTerminal(terminal: ITerminalInstance, terminalData: ITerminalData): void {
@@ -1534,10 +1536,10 @@ export class TerminalTaskSystem extends Disposable implements ITaskSystem {
 			}
 
 			terminalToReuse.terminal.scrollToBottom();
+			await terminalToReuse.terminal.reuseTerminal(launchConfigs);
 			if (task.configurationProperties.isBackground) {
 				launchConfigs.reconnectionProperties = { ownerId: TaskTerminalType, data: { lastTask: task.getCommonTaskId(), group, label: task._label, id: task._id } };
 			}
-			await terminalToReuse.terminal.reuseTerminal(launchConfigs);
 
 			if (task.command.presentation && task.command.presentation.clear) {
 				terminalToReuse.terminal.clearBuffer();
@@ -1548,10 +1550,10 @@ export class TerminalTaskSystem extends Disposable implements ITaskSystem {
 
 		this._terminalCreationQueue = this._terminalCreationQueue.then(() => this._doCreateTerminal(task, group, launchConfigs));
 		const terminal: ITerminalInstance = (await this._terminalCreationQueue)!;
+		const terminalKey = terminal.instanceId.toString();
 		if (task.configurationProperties.isBackground) {
 			terminal.shellLaunchConfig.reconnectionProperties = { ownerId: TaskTerminalType, data: { lastTask: task.getCommonTaskId(), group, label: task._label, id: task._id } };
 		}
-		const terminalKey = terminal.instanceId.toString();
 		const terminalData = { terminal: terminal, lastTask: taskKey, group };
 		const onDisposedListener = this._register(terminal.onDisposed(() => {
 			this._deleteTaskAndTerminal(terminal, terminalData);
