@@ -490,7 +490,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
 		}));
 		this._register(this.onDidChangeShellType(() => refreshShellIntegrationInfoStatus(this)));
 		this._register(this.capabilities.onDidRemoveCapability(e => {
-			capabilityListeners.get(e.id)?.dispose();
+			capabilityListeners.deleteAndDispose(e.id);
 		}));
 
 		// Resolve just the icon ahead of time so that it shows up immediately in the tabs. This is

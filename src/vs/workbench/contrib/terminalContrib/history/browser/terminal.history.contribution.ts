@@ -46,7 +46,7 @@ class TerminalHistoryContribution extends Disposable implements ITerminalContrib
 
 		this._terminalInRunCommandPicker = TerminalContextKeys.inTerminalRunCommandPicker.bindTo(contextKeyService);
 
-		this._register(_ctx.instance.capabilities.onDidAddCapability(e => {
+		_ctx.instance.capabilities.onDidAddCapability(e => {
 			switch (e.id) {
 				case TerminalCapability.CwdDetection: {
 					this._register(e.capability.onDidChangeCwd(e => {
@@ -63,7 +63,7 @@ class TerminalHistoryContribution extends Disposable implements ITerminalContrib
 					break;
 				}
 			}
-		}));
+		});
 	}
 
 	/**

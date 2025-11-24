@@ -25,19 +25,19 @@ export class TerminalCapabilityStore extends Disposable implements ITerminalCapa
 	}
 	@memoize
 	get onDidAddCommandDetectionCapability() {
-		return Event.map(Event.filter(this.onDidAddCapability, e => e.id === TerminalCapability.CommandDetection, this._store), e => e.capability as ICommandDetectionCapability, this._store);
+		return Event.map(Event.filter(this.onDidAddCapability, e => e.id === TerminalCapability.CommandDetection), e => e.capability as ICommandDetectionCapability, this._store);
 	}
 	@memoize
 	get onDidRemoveCommandDetectionCapability() {
-		return Event.map(Event.filter(this.onDidRemoveCapability, e => e.id === TerminalCapability.CommandDetection, this._store), () => void 0, this._store);
+		return Event.map(Event.filter(this.onDidRemoveCapability, e => e.id === TerminalCapability.CommandDetection), () => void 0, this._store);
 	}
 	@memoize
 	get onDidAddCwdDetectionCapability() {
-		return Event.map(Event.filter(this.onDidAddCapability, e => e.id === TerminalCapability.CwdDetection, this._store), e => e.capability as ICwdDetectionCapability, this._store);
+		return Event.map(Event.filter(this.onDidAddCapability, e => e.id === TerminalCapability.CwdDetection), e => e.capability as ICwdDetectionCapability, this._store);
 	}
 	@memoize
 	get onDidRemoveCwdDetectionCapability() {
-		return Event.map(Event.filter(this.onDidRemoveCapability, e => e.id === TerminalCapability.CwdDetection, this._store), () => void 0, this._store);
+		return Event.map(Event.filter(this.onDidRemoveCapability, e => e.id === TerminalCapability.CwdDetection), () => void 0, this._store);
 	}
 
 	get items(): IterableIterator<TerminalCapability> {
@@ -63,10 +63,10 @@ export class TerminalCapabilityStore extends Disposable implements ITerminalCapa
 
 	remove(capability: TerminalCapability) {
 		const impl = this._map.get(capability);
+		this._map.delete(capability);
 		if (!impl) {
 			return;
 		}
-		this._map.delete(capability);
 		this._onDidRemoveCapability.fire(createCapabilityEvent(capability, impl));
 	}
 
@@ -92,19 +92,19 @@ export class TerminalCapabilityStoreMultiplexer extends Disposable implements IT
 	}
 	@memoize
 	get onDidAddCommandDetectionCapability() {
-		return Event.map(Event.filter(this.onDidAddCapability, e => e.id === TerminalCapability.CommandDetection, this._store), e => e.capability as ICommandDetectionCapability, this._store);
+		return Event.map(Event.filter(this.onDidAddCapability, e => e.id === TerminalCapability.CommandDetection), e => e.capability as ICommandDetectionCapability, this._store);
 	}
 	@memoize
 	get onDidRemoveCommandDetectionCapability() {
-		return Event.map(Event.filter(this.onDidRemoveCapability, e => e.id === TerminalCapability.CommandDetection, this._store), () => void 0, this._store);
+		return Event.map(Event.filter(this.onDidRemoveCapability, e => e.id === TerminalCapability.CommandDetection), () => void 0, this._store);
 	}
 	@memoize
 	get onDidAddCwdDetectionCapability() {
-		return Event.map(Event.filter(this.onDidAddCapability, e => e.id === TerminalCapability.CwdDetection, this._store), e => e.capability as ICwdDetectionCapability, this._store);
+		return Event.map(Event.filter(this.onDidAddCapability, e => e.id === TerminalCapability.CwdDetection), e => e.capability as ICwdDetectionCapability, this._store);
 	}
 	@memoize
 	get onDidRemoveCwdDetectionCapability() {
-		return Event.map(Event.filter(this.onDidRemoveCapability, e => e.id === TerminalCapability.CwdDetection, this._store), () => void 0, this._store);
+		return Event.map(Event.filter(this.onDidRemoveCapability, e => e.id === TerminalCapability.CwdDetection), () => void 0, this._store);
 	}
 
 	get items(): IterableIterator<TerminalCapability> {
@@ -148,12 +148,12 @@ export class TerminalCapabilityStoreMultiplexer extends Disposable implements IT
 	}
 
 	add(store: ITerminalCapabilityStore) {
+		this._register(store.onDidAddCapability(e => this._onDidAddCapability.fire(e)));
+		this._register(store.onDidRemoveCapability(e => this._onDidRemoveCapability.fire(e)));
 		this._stores.push(store);
 		for (const capability of store.items) {
 			this._onDidAddCapability.fire(createCapabilityEvent(capability, store.get(capability)!));
 		}
-		this._register(store.onDidAddCapability(e => this._onDidAddCapability.fire(e)));
-		this._register(store.onDidRemoveCapability(e => this._onDidRemoveCapability.fire(e)));
 	}
 }
 
