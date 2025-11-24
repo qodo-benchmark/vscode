@@ -54,7 +54,7 @@ export class SuggestDetailsWidget {
 		this.domNode = dom.$('.suggest-details');
 		this.domNode.classList.add('no-docs');
 
-		this._markdownRenderer = instaService.createInstance(MarkdownRenderer, { editor: _editor });
+		this._markdownRenderer = instaService.createInstance(MarkdownRenderer);
 
 		this._body = dom.$('.body');
 

@@ -64,7 +64,7 @@ export class ParameterHintsWidget extends Disposable implements IContentWidget {
 	) {
 		super();
 
-		this.markdownRenderer = instantiationService.createInstance(MarkdownRenderer, { editor });
+		this.markdownRenderer = instantiationService.createInstance(MarkdownRenderer);
 
 		this.keyVisible = Context.Visible.bindTo(contextKeyService);
 		this.keyMultipleSignatures = Context.MultipleSignatures.bindTo(contextKeyService);
