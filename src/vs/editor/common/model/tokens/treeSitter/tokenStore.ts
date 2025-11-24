@@ -9,7 +9,7 @@ import { ITextModel } from '../../../model.js';
 // Exported for tests
 export class ListNode implements IDisposable {
 	parent?: ListNode;
-	private readonly _children: Node[] = [];
+	public readonly _children: Node[] = [];
 	get children(): ReadonlyArray<Node> { return this._children; }
 
 	private _length: number = 0;
@@ -51,8 +51,8 @@ export class ListNode implements IDisposable {
 
 	unappendChild(): Node {
 		const child = this._children.pop()!;
-		this._length -= child.length;
 		this._updateParentLength(-child.length);
+		this._length -= child.length;
 		return child;
 	}
 

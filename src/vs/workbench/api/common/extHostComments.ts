@@ -669,7 +669,7 @@ export function createExtHostComments(mainContext: IMainContext, commands: ExtHo
 			proxy.$registerCommentController(this.handle, _id, _label, this._extension.identifier.value);
 
 			const that = this;
-			this.value = Object.freeze({
+			this.value = {
 				id: that.id,
 				label: that.label,
 				get options() { return that.options; },
@@ -684,7 +684,7 @@ export function createExtHostComments(mainContext: IMainContext, commands: ExtHo
 					return that.createCommentThread(uri, range, comments).value as vscode.CommentThread;
 				},
 				dispose: () => { that.dispose(); },
-			});
+			};
 
 			this._localDisposables = [];
 			this._localDisposables.push({

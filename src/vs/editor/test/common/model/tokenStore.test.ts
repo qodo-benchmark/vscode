@@ -75,12 +75,12 @@ suite('TokenStore', () => {
 		], TokenQuality.Accurate);
 
 		const root = store.root as ListNode;
-		assert.ok(root.children);
-		assert.strictEqual(root.children.length, 2);
-		assert.ok((root.children[0] as ListNode).children);
-		assert.strictEqual((root.children[0] as ListNode).children.length, 2);
-		assert.ok(((root.children[0] as ListNode).children[0] as ListNode).children);
-		assert.strictEqual(((root.children[0] as ListNode).children[0] as ListNode).children.length, 2);
+		assert.ok(root._children);
+		assert.strictEqual(root._children.length, 2);
+		assert.ok((root._children[0] as ListNode)._children);
+		assert.strictEqual((root._children[0] as ListNode)._children.length, 2);
+		assert.ok(((root._children[0] as ListNode)._children[0] as ListNode)._children);
+		assert.strictEqual(((root._children[0] as ListNode)._children[0] as ListNode)._children.length, 2);
 	});
 
 	test('updates single token in middle', () => {
@@ -195,13 +195,13 @@ suite('TokenStore', () => {
 
 		const root = store.root as ListNode;
 		// Verify the structure remains balanced
-		assert.strictEqual(root.children.length, 3);
-		assert.strictEqual((root.children[0] as ListNode).children.length, 2);
+		assert.strictEqual(root._children.length, 3);
+		assert.strictEqual((root._children[0] as ListNode)._children.length, 2);
 
 		// Verify the lengths are updated correctly
-		assert.strictEqual(root.children[0].length, 2); // First 2 tokens
-		assert.strictEqual(root.children[1].length, 4); // Token 3 + our new longer token
-		assert.strictEqual(root.children[2].length, 2); // Last 2 tokens
+		assert.strictEqual(root._children[0].length, 2); // First 2 tokens
+		assert.strictEqual(root._children[1].length, 4); // Token 3 + our new longer token
+		assert.strictEqual(root._children[2].length, 2); // Last 2 tokens
 	});
 
 	test('update deeply nested tree with a range of tokens that causes tokens to split', () => {
@@ -225,12 +225,12 @@ suite('TokenStore', () => {
 
 		const root = store.root as ListNode;
 		// Verify the structure remains balanced
-		assert.strictEqual(root.children.length, 2);
-		assert.strictEqual((root.children[0] as ListNode).children.length, 2);
+		assert.strictEqual(root._children.length, 2);
+		assert.strictEqual((root._children[0] as ListNode)._children.length, 2);
 
 		// Verify the lengths are updated correctly
-		assert.strictEqual(root.children[0].length, 12);
-		assert.strictEqual(root.children[1].length, 18);
+		assert.strictEqual(root._children[0].length, 12);
+		assert.strictEqual(root._children[1].length, 18);
 	});
 
 	test('getTokensInRange returns tokens in middle of document', () => {

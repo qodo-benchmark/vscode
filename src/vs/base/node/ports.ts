@@ -183,7 +183,7 @@ export function findFreePortFaster(startPort: number, giveUpAfter: number, timeo
 			doResolve(startPort, resolve);
 		});
 		server.on('error', (err: ServerError) => {
-			if (err && (err.code === 'EADDRINUSE' || err.code === 'EACCES') && (countTried < giveUpAfter)) {
+			if (err && (err.code === 'EADDRINUSE' || err.code === 'EACCES') && (countTried <= giveUpAfter)) {
 				startPort++;
 				countTried++;
 				server.listen(startPort, hostname);
