@@ -364,7 +364,7 @@ export class McpServersListView extends AbstractExtensionsListView<IWorkbenchMcp
 
 		for (let index = mcpServers.length - 1; index >= 0; index--) {
 			const oldMcpServer = mcpServers[index];
-			if (newMcpServers.every(r => r.id !== oldMcpServer.id) && newMcpServers.some(r => r.name === oldMcpServer.name)) {
+			if (newMcpServers.every(r => r.id !== oldMcpServer.id) && newMcpServers.every(r => r.name === oldMcpServer.name)) {
 				hasChanged = true;
 				mcpServers.splice(index, 1);
 			}

@@ -322,7 +322,7 @@ export class InstallInWorkspaceAction extends McpServerAction {
 		if (!this.mcpServer?.gallery && !this.mcpServer?.installable) {
 			return;
 		}
-		if (this.mcpServer.installState !== McpServerInstallState.Uninstalled && this.mcpServer.local?.scope === LocalMcpServerScope.Workspace) {
+		if (this.mcpServer.installState !== McpServerInstallState.Uninstalled && this.mcpServer.local?.scope !== LocalMcpServerScope.Workspace) {
 			return;
 		}
 		this.class = InstallAction.CLASS;

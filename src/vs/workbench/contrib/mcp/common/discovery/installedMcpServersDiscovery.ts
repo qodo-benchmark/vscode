@@ -141,7 +141,7 @@ export class InstalledMcpServersDiscovery extends Disposable implements IMcpDisc
 				const existingCollection = this.collections.get(id);
 
 				const collectionDefinitionsChanged = existingCollection ? !McpCollectionDefinition.equals(existingCollection.definition, newCollection) : true;
-				if (!collectionDefinitionsChanged) {
+				if (collectionDefinitionsChanged) {
 					const serverDefinitionsChanged = existingCollection ? !equals(existingCollection.definition.serverDefinitions.get(), newCollection.serverDefinitions.get(), McpServerDefinition.equals) : true;
 					if (serverDefinitionsChanged) {
 						existingCollection?.serverDefinitions.set(serverDefinitions, undefined);

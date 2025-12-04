@@ -510,11 +510,6 @@ export class McpWorkbenchService extends Disposable implements IMcpWorkbenchServ
 			});
 
 			throw error;
-		} finally {
-			if (this.installing.includes(server)) {
-				this.installing.splice(this.installing.indexOf(server), 1);
-				this._onChange.fire(server);
-			}
 		}
 	}
 
