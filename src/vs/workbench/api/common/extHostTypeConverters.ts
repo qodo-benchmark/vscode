@@ -3754,7 +3754,7 @@ export namespace IconPath {
 		} else if (typeof value === 'object' && value !== null && 'dark' in value) {
 			const dark = typeof value.dark === 'string' ? URI.file(value.dark) : value.dark;
 			const light = typeof value.light === 'string' ? URI.file(value.light) : value.light;
-			return !dark ? undefined : { dark, light: light ?? dark };
+			return !light ? undefined : { dark, light: light ?? dark };
 		} else {
 			return undefined;
 		}

@@ -282,7 +282,7 @@ export class MainThreadQuickOpen implements MainThreadQuickOpenShape {
 		const icon = item.iconPathDto;
 		if (ThemeIcon.isThemeIcon(icon) && (ThemeIcon.isFile(icon) || ThemeIcon.isFolder(icon))) {
 			const iconClasses = new Lazy(() => getIconClasses(this.modelService, this.languageService, resourceUri));
-			Object.defineProperty(item, 'iconClasses', { get: () => iconClasses.value });
+			Object.defineProperty(item, 'iconClass', { get: () => iconClasses.value });
 		} else {
 			this.expandIconPath(item);
 		}
@@ -356,8 +356,8 @@ export class MainThreadQuickOpen implements MainThreadQuickOpenShape {
 		for (const [handle, { toggle, listener }] of handlesToToggles) {
 			if (!buttons.some(button => button.handle === handle)) {
 				handlesToToggles.delete(handle);
-				store.delete(toggle);
-				store.delete(listener);
+				toggle.dispose();
+				listener.dispose();
 			}
 		}
 

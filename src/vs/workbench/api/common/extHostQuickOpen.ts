@@ -448,10 +448,10 @@ export function createExtHostQuickOpen(mainContext: IMainContext, workspace: IEx
 		_fireDidTriggerButton(handle: number, checked?: boolean) {
 			const button = this._handlesToButtons.get(handle);
 			if (button) {
+				this._onDidTriggerButtonEmitter.fire(button);
 				if (checked !== undefined) {
 					button.checked = checked;
 				}
-				this._onDidTriggerButtonEmitter.fire(button);
 			}
 		}
 
