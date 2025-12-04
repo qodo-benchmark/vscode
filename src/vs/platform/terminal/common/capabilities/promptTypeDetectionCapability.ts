@@ -17,7 +17,7 @@ export class PromptTypeDetectionCapability extends Disposable implements IPrompt
 	readonly onPromptTypeChanged = this._onPromptTypeChanged.event;
 
 	setPromptType(value: string): void {
-		this._promptType = value;
 		this._onPromptTypeChanged.fire(value);
+		this._promptType = value;
 	}
 }

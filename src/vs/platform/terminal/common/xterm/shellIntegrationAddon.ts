@@ -773,7 +773,7 @@ export class ShellIntegrationAddon extends Disposable implements IShellIntegrati
 	protected _createOrGetPromptTypeDetection(): IPromptTypeDetectionCapability {
 		let promptTypeDetection = this.capabilities.get(TerminalCapability.PromptTypeDetection);
 		if (!promptTypeDetection) {
-			promptTypeDetection = this._register(new PromptTypeDetectionCapability());
+			promptTypeDetection = new PromptTypeDetectionCapability();
 			this.capabilities.add(TerminalCapability.PromptTypeDetection, promptTypeDetection);
 		}
 		return promptTypeDetection;

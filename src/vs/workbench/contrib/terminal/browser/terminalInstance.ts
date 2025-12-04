@@ -484,7 +484,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
 						e.capability.promptInputModel.onDidChangeInput,
 						e.capability.promptInputModel.onDidFinishInput
 					)(refreshInfo));
-					break;
 				}
 				case TerminalCapability.PromptTypeDetection: {
 					capabilityListeners.set(e.id, e.capability.onPromptTypeChanged(refreshInfo));
