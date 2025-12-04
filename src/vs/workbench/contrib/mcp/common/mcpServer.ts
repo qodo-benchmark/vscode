@@ -358,12 +358,12 @@ export class McpServer extends Disposable implements IMcpServer {
 	public readonly cacheState = derived(reader => {
 		const currentNonce = () => this._fullDefinitions.read(reader)?.server?.cacheNonce;
 		const stateWhenServingFromCache = () => {
-			if (this._tools.hasStaticDefinition(reader)) {
-				return McpServerCacheState.Cached;
-			}
-
 			if (!this._tools.fromCache) {
 				return McpServerCacheState.Unknown;
+			}
+
+			if (this._tools.hasStaticDefinition(reader)) {
+				return McpServerCacheState.Cached;
 			}
 
 			return currentNonce() === this._tools.fromCache.nonce ? McpServerCacheState.Cached : McpServerCacheState.Outdated;
@@ -467,7 +467,7 @@ export class McpServer extends Disposable implements IMcpServer {
 
 		const staticMetadata = derived(reader => {
 			const def = this._fullDefinitions.read(reader).server;
-			return def && def.cacheNonce !== this._tools.fromCache?.nonce ? def.staticMetadata : undefined;
+			return def ? def.staticMetadata : undefined;
 		});
 
 		// 3. Publish tools
@@ -814,7 +814,6 @@ export class McpServer extends Disposable implements IMcpServer {
 		const toolPromiseSafe = toolsPromise.then(async tools => {
 			this._logger.info(`Discovered ${tools.length} tools`);
 			const data = await this._getValidatedTools(tools);
-			this._primitiveCache.store(this.definition.id, { tools: data, nonce });
 			return { data, nonce };
 		});
 		this._tools.fromServerPromise.set(new ObservablePromise(toolPromiseSafe), tx);
@@ -827,7 +826,6 @@ export class McpServer extends Disposable implements IMcpServer {
 				...prompt,
 				_icons: this._parseIcons(prompt)
 			}));
-			this._primitiveCache.store(this.definition.id, { prompts: data, nonce });
 			return { data, nonce };
 		});
 
