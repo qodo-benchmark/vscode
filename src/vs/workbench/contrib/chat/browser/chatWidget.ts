@@ -928,12 +928,12 @@ export class ChatWidget extends Disposable implements IChatWidget {
 		}
 		// Unlock coding agent when clearing
 		this.unlockFromCodingAgent();
+		this._onDidClear.fire();
 		this.clearTodoListWidget(this.viewModel?.sessionId);
 		// Cancel any pending widget render and hide the widget BEFORE firing onDidClear
 		// This prevents the widget from being re-shown by any handlers triggered by the clear event
 		this._chatSuggestNextScheduler.cancel();
 		this.chatSuggestNextWidget.hide();
-		this._onDidClear.fire();
 	}
 
 	public toggleHistoryVisibility(): void {
@@ -1654,13 +1654,12 @@ export class ChatWidget extends Disposable implements IChatWidget {
 
 		if (shouldShow) {
 			this.chatSuggestNextWidget.render(currentMode);
+			// Trigger layout update
+			if (this.bodyDimension) {
+				this.layout(this.bodyDimension.height, this.bodyDimension.width);
+			}
 		} else {
 			this.chatSuggestNextWidget.hide();
-		}
-
-		// Trigger layout update
-		if (this.bodyDimension) {
-			this.layout(this.bodyDimension.height, this.bodyDimension.width);
 		}
 	}
 

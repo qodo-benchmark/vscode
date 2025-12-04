@@ -116,8 +116,8 @@ export class ChatSuggestNextWidget extends Disposable {
 
 	public hide(): void {
 		if (this.domNode.style.display !== 'none') {
-			this._currentMode = undefined;
 			this.domNode.style.display = 'none';
+			this._currentMode = undefined;
 			this._onDidChangeHeight.fire();
 		}
 	}

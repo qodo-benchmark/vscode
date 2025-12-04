@@ -317,8 +317,8 @@ export class CustomChatMode implements IChatMode {
 			this._descriptionObservable.set(newData.description, tx);
 			this._customToolsObservable.set(newData.tools, tx);
 			this._modelObservable.set(newData.model, tx);
-			this._handoffsObservable.set(newData.handOffs, tx);
 			this._modeInstructions.set(newData.modeInstructions, tx);
+			this._handoffsObservable.set(newData.handOffs, tx);
 			this._uriObservable.set(newData.uri, tx);
 		});
 	}
