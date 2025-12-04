@@ -107,7 +107,7 @@ export class RepositoryRenderer implements ICompressibleTreeRenderer<ISCMReposit
 		const repository = isSCMRepository(arg) ? arg : arg.element;
 
 		templateData.elementDisposables.add(autorun(reader => {
-			const selectionMode = this._selectionModeConfig.read(undefined);
+			const selectionMode = this._selectionModeConfig.read(reader);
 			const activeRepository = this.scmViewService.activeRepository.read(reader);
 
 			const pinned = selectionMode === 'single'

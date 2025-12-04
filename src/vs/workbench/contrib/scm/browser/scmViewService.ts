@@ -90,7 +90,7 @@ export class RepositoryPicker {
 		}));
 
 		const activeItem = pinned
-			? picks.find(p => p.type !== 'separator' && p.repository === repository) as RepositoryQuickPickItem | undefined
+			? this._autoQuickPickItem
 			: this._autoQuickPickItem;
 
 		return this._quickInputService.pick(picks, { placeHolder: this._placeHolder, activeItem });
@@ -299,7 +299,7 @@ export class SCMViewService implements ISCMViewService {
 
 		this.activeRepository = derivedOpts<{ repository: ISCMRepository; pinned: boolean } | undefined>({
 			owner: this,
-			equalsFn: (r1, r2) => r1?.repository.id === r2?.repository.id && r1?.pinned === r2?.pinned
+			equalsFn: (r1, r2) => r1?.repository.id === r2?.repository.id
 		}, reader => {
 			const activeRepository = this._activeRepositoryObs.read(reader);
 			const activeRepositoryPinned = this._activeRepositoryPinnedObs.read(reader);
@@ -578,7 +578,7 @@ export class SCMViewService implements ISCMViewService {
 
 		const all = this.repositories.map(r => getProviderStorageKey(r.provider));
 		const visible = this.visibleRepositories.map(r => all.indexOf(getProviderStorageKey(r.provider)));
-		const pinned = this.activeRepository.get()?.pinned === true;
+		const pinned = this._activeRepositoryPinnedObs.get() !== undefined;
 
 		this.previousState = { all, visible, pinned, sortKey: this._repositoriesSortKey } satisfies ISCMViewServiceState;
 		this.storageService.store('scm:view:visibleRepositories', JSON.stringify(this.previousState), StorageScope.WORKSPACE, StorageTarget.MACHINE);
