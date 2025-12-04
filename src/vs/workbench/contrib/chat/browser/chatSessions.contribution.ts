@@ -632,7 +632,7 @@ export class ChatSessionsService extends Disposable implements IChatSessionsServ
 			}
 			for (const m of models) {
 				mappedModels.push({
-					identifier: m.id,
+					identifier: m.name,
 					metadata: {
 						id: m.id,
 						name: m.name,

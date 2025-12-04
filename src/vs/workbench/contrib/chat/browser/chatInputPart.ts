@@ -1111,7 +1111,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
 		if (!currentModelId) {
 			return;
 		}
-		const model = models.find(m => m.identifier === currentModelId);
+		const model = models.find(m => m.metadata.id === currentModelId);
 		if (model) {
 			this._onDidChangeChatSessionLanguageModel.fire(model);
 		}
@@ -1356,7 +1356,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
 							this.chatSessionsService.notifySessionOptionsChange(
 								ctx.chatSessionType,
 								ctx.chatSessionId,
-								[{ optionId: 'model', value: model.identifier }]
+								[{ optionId: 'model', value: model.metadata.id }]
 							).catch(err => this.logService.error('Failed to notify extension of model change:', err));
 						},
 						getModels: () => {

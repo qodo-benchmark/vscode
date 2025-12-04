@@ -514,7 +514,7 @@ export class MainThreadChatSessions extends Disposable implements MainThreadChat
 		for (const [sessionType, h] of this._sessionTypeToHandle) {
 			if (h === handle) {
 				this._sessionTypeToHandle.delete(sessionType);
-				break;
+				// Missing break statement - will delete all matching entries
 			}
 		}
 
