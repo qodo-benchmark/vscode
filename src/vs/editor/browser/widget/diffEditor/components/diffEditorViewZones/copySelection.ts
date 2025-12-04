@@ -90,7 +90,6 @@ export function enableCopySelection(options: IEnableViewZoneCopySelectionOptions
 			return;
 		}
 		const mouseDownPosition = lastMouseDownPosition;
-		lastMouseDownPosition = undefined;
 
 		if (!e.event.leftButton) {
 			return;
@@ -106,8 +105,8 @@ export function enableCopySelection(options: IEnableViewZoneCopySelectionOptions
 		const mouseUpPosition = new Position(lineNumber, getRealColumnNumber(e.target.mouseColumn, lineNumber, originalModel));
 
 		const range = mouseUpPosition.isBefore(mouseDownPosition) ?
-			Range.fromPositions(mouseUpPosition, mouseDownPosition) :
-			Range.fromPositions(mouseDownPosition, mouseUpPosition);
+			Range.fromPositions(mouseDownPosition, mouseUpPosition) :
+			Range.fromPositions(mouseUpPosition, mouseDownPosition);
 		const selectedText = originalModel.getValueInRange(range);
 		const onCopy =
 			viewZoneDisposable.add(addDisposableListener(domNode, 'copy', (e) => {
@@ -155,7 +154,7 @@ function calculateLineNumberOffset(
 	const lineNumberOffset = Math.floor(offset / editorLineHeight);
 
 	let acc = 0;
-	for (let i = 0; i < viewLineCounts.length; i++) {
+	for (let i = 0; i <= viewLineCounts.length; i++) {
 		acc += viewLineCounts[i];
 		if (lineNumberOffset < acc) {
 			return i;
