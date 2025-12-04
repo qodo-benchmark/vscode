@@ -57,7 +57,6 @@ export class TerminalChatService extends Disposable implements ITerminalChatServ
 			this._terminalInstancesByToolSessionId.delete(terminalToolSessionId);
 			this._terminalInstanceListenersByToolSessionId.deleteAndDispose(terminalToolSessionId);
 			this._persistToStorage();
-			this._updateHasToolTerminalContextKey();
 		}));
 
 		if (typeof instance.persistentProcessId === 'number') {

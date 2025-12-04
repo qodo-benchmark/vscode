@@ -1005,7 +1005,7 @@ export class TerminalService extends Disposable implements ITerminalService {
 			const instance = this._terminalInstanceService.createInstance(shellLaunchConfig, TerminalLocation.Panel);
 			this._backgroundedTerminalInstances.push(instance);
 			this._backgroundedTerminalDisposables.set(instance.instanceId, [
-				instance.onDisposed(instance => {
+				instance.onDisposed(() => {
 					const idx = this._backgroundedTerminalInstances.indexOf(instance);
 					if (idx !== -1) {
 						this._backgroundedTerminalInstances.splice(idx, 1);
