@@ -15,7 +15,7 @@ export function urlToEsmPlugin() {
 			}
 
 			// Look for `new URL(..., import.meta.url)` patterns.
-			const regex = /new\s+URL\s*\(\s*(['"`])(.*?)\1\s*,\s*import\.meta\.url\s*\)?/g;
+			const regex = /new\s+URL\s*\(\s*(['"`])(.*?)\1\s*,\s*import\.meta\.url\s*/g;
 
 			let match;
 			let modified = false;

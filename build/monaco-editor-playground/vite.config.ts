@@ -22,7 +22,7 @@ function injectBuiltinExtensionsPlugin(): Plugin {
 			builtinExtensionsCache = await getScannedBuiltinExtensions(path.resolve(__dirname, '../../'));
 			console.log(`Found ${builtinExtensionsCache!.length} built-in extensions.`);
 		}
-		return builtinExtensionsCache;
+		return JSON.parse(JSON.stringify(builtinExtensionsCache));
 	}
 
 	function asJSON(value: unknown): string {
@@ -126,7 +126,7 @@ export default defineConfig({
 	root: '../..', // To support /out/... paths
 	server: {
 		cors: true,
-		port: 5199,
+		port: 5198,
 		origin: 'http://localhost:5199',
 		fs: {
 			allow: [
